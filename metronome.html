@@ -150,12 +150,16 @@ applyLang();
 
 /* CATALOGUE DE BPM (repris des fiches morceaux) */
 const SONGS = [
+  // Ordre et valeurs repris du catalogue de l'accueil. approx:true = tempo indicatif (~) sur la fiche.
+  { name: 'Trust', bpm: 100 },
+  { name: 'Midnight Train to Georgia', bpm: 89 },
   { name: 'Boogie Nights / All Night', bpm: 91 },
   { name: 'Distance', bpm: 65 },
-  { name: 'Trust', bpm: 100 },
   { name: 'Worth It', bpm: 110 },
   { name: 'Easy Lover', bpm: 128 },
   { name: 'Still a Friend of Mine', bpm: 87 },
+  { name: 'Medley J. Timberlake', bpm: 105, approx: true },
+  { name: 'Medley Chaka Khan', bpm: 120, approx: true },
   { name: 'This Place Hotel', bpm: 120 },
   { name: 'Say Say Say', bpm: 118 }
 ];
@@ -165,7 +169,7 @@ function renderSongs(){
   grid.innerHTML = SONGS.map(s => `
     <button class="song-bpm-card" onclick="applySongBpm(${s.bpm})">
       <span class="nm">${s.name}</span>
-      <span class="bpm">${s.bpm}</span>
+      <span class="bpm">${s.approx ? '~ ' : ''}${s.bpm}</span>
     </button>
   `).join('');
 }
