@@ -357,16 +357,6 @@ header.app-header{position:sticky;top:calc(.8rem + env(safe-area-inset-top,0px))
 .morceau-play{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.8);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;color:var(--accent-deep);position:relative;z-index:2;transition:all .25s;box-shadow:0 8px 22px rgba(40,33,90,.18);}
 .morceau-play [data-lucide]{width:24px;height:24px;fill:currentColor;stroke-width:0;margin-left:2px;}
 .morceau-num{position:absolute;top:.85rem;left:1rem;z-index:3;font-size:11px;font-weight:700;letter-spacing:.1em;color:rgba(26,23,38,.5);}
-/* ── BANDEAU DÉFILANT D'ANNONCE (concert) ── */
-.annonce-ticker{display:flex;align-items:stretch;overflow:hidden;border-radius:var(--r-pill);background:linear-gradient(135deg,var(--accent),var(--accent-deep));color:#fff;margin-bottom:1.2rem;box-shadow:0 10px 26px rgba(106,90,224,.28);}
-.annonce-ticker-lbl{flex-shrink:0;display:flex;align-items:center;gap:.4rem;padding:.6rem .9rem .6rem 1rem;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(0,0,0,.18);}
-.annonce-ticker-lbl [data-lucide]{width:14px;height:14px;}
-.annonce-ticker-viewport{flex:1;overflow:hidden;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);}
-.annonce-ticker-track{display:flex;flex-shrink:0;white-space:nowrap;animation:annonceDefile 32s linear infinite;}
-.annonce-ticker:hover .annonce-ticker-track{animation-play-state:paused;}
-.annonce-ticker-item{padding:0 2.5rem 0 1rem;font-size:13px;font-weight:600;}
-@keyframes annonceDefile{from{transform:translateX(0);}to{transform:translateX(-50%);}}
-@media(prefers-reduced-motion:reduce){.annonce-ticker-track{animation:none;white-space:normal;}.annonce-ticker-item[aria-hidden]{display:none;}.annonce-ticker-item{padding:.6rem 1rem;}}
 .tag-nouveau{position:absolute;top:.8rem;right:.85rem;z-index:3;background:var(--accent);color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .55rem;border-radius:var(--r-pill);box-shadow:0 4px 12px rgba(106,90,224,.35);display:flex;align-items:center;gap:.3rem;}
 .tag-nouveau [data-lucide]{width:12px;height:12px;}
 .morceau-info{padding:1.05rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1;}
@@ -787,15 +777,6 @@ button.cal-cell:focus-visible{outline:2px solid var(--accent);outline-offset:-2p
         </div>
       </div>
 
-      <!-- Bandeau défilant : concert du 12 décembre 2026. Se masque tout seul après la fin du concert (data-until). -->
-      <div class="annonce-ticker" id="annonce-ticker" data-until="2026-12-12T17:30:00" role="region" aria-label="Annonce">
-        <div class="annonce-ticker-lbl"><span data-lucide="megaphone"></span><span data-fr="Concert" data-es="Concierto">Concert</span></div>
-        <div class="annonce-ticker-viewport">
-          <div class="annonce-ticker-track"><span class="annonce-ticker-item"><span data-fr="Concert le 12 décembre 2026 · Auditorium de Chelles · 16h30-17h30 (balance à 15h30) · Morceaux joués : Boogie Nights / All Night et Midnight Train to Georgia" data-es="Concierto el 12 de diciembre de 2026 · Auditorio de Chelles · 16h30-17h30 (prueba de sonido a las 15h30) · Canciones: Boogie Nights / All Night y Midnight Train to Georgia">Concert le 12 décembre 2026 · Auditorium de Chelles · 16h30-17h30 (balance à 15h30) · Morceaux joués : Boogie Nights / All Night et Midnight Train to Georgia</span></span><span class="annonce-ticker-item" aria-hidden="true"><span data-fr="Concert le 12 décembre 2026 · Auditorium de Chelles · 16h30-17h30 (balance à 15h30) · Morceaux joués : Boogie Nights / All Night et Midnight Train to Georgia" data-es="Concierto el 12 de diciembre de 2026 · Auditorio de Chelles · 16h30-17h30 (prueba de sonido a las 15h30) · Canciones: Boogie Nights / All Night y Midnight Train to Georgia">Concert le 12 décembre 2026 · Auditorium de Chelles · 16h30-17h30 (balance à 15h30) · Morceaux joués : Boogie Nights / All Night et Midnight Train to Georgia</span></span></div>
-        </div>
-      </div>
-      <script>(function(){var t=document.getElementById('annonce-ticker');if(!t)return;var u=new Date(t.dataset.until);if(!isNaN(u)&&Date.now()>u.getTime())t.remove();})();</script>
-
       <div id="new-since-visit-banner" style="display:none;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 1.1rem;border-radius:var(--r-md);background:var(--accent-soft);border:1px solid var(--accent-2);margin-bottom:1.2rem;">
         <div style="display:flex;align-items:center;gap:.6rem;font-size:13px;font-weight:600;color:var(--accent-deep);">
           <span data-lucide="sparkles"></span>
@@ -1154,6 +1135,17 @@ button.cal-cell:focus-visible{outline:2px solid var(--accent);outline-offset:-2p
               <div class="event-lieu"><span data-lucide="list"></span><span data-fr="Ordre du jour : sushi ou pas, tel est la question" data-es="Orden del día : sushi o no, esa es la cuestión">Ordre du jour : sushi ou pas, tel est la question</span></div>
             </div>
             <div class="event-badge-col"><span class="event-badge archive"><span data-lucide="presentation"></span><span data-fr="Réunion" data-es="Reunión">Réunion</span></span><button class="event-export-btn" onclick="exportSingleEvent(this)" title="Ajouter au calendrier" aria-label="Ajouter au calendrier"><span data-lucide="calendar-plus"></span></button></div>
+          </div>
+        </div>
+
+        <div class="event-row glass" data-date="2026-12-11">
+          <div class="event-grid">
+            <div class="event-icon" style="background:rgba(115,110,134,.12);color:var(--muted);"><span data-lucide="user-x"></span></div>
+            <div>
+              <div class="event-date-line"><span class="event-day">11</span><span class="event-month">Décembre 2026</span></div>
+              <div class="event-name"><span data-fr="Absence de Shams" data-es="Ausencia de Shams">Absence de Shams</span></div>
+            </div>
+            <div class="event-badge-col"><span class="event-badge archive"><span data-lucide="user-x"></span><span data-fr="Absence" data-es="Ausencia">Absence</span></span><button class="event-export-btn" onclick="exportSingleEvent(this)" title="Ajouter au calendrier" aria-label="Ajouter au calendrier"><span data-lucide="calendar-plus"></span></button></div>
           </div>
         </div>
 
@@ -2959,5 +2951,6 @@ function plPlay(btn){
 </div>
 
 <script src="custom-audio.js"></script>
+<script src="annonce.js" defer></script>
 </body>
 </html>
