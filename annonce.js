@@ -19,8 +19,8 @@
     until: '2026-12-12T17:30:00',
     label: { fr: 'Concert', es: 'Concierto' },
     texte: {
-      fr: 'Concert le 12 décembre 2026 · Auditorium de Chelles · 16h30-17h30 (balance à 15h30) · Morceaux joués : Boogie Nights / All Night et Midnight Train to Georgia',
-      es: 'Concierto el 12 de diciembre de 2026 · Auditorio de Chelles · 16h30-17h30 (prueba de sonido a las 15h30) · Canciones: Boogie Nights / All Night y Midnight Train to Georgia'
+      fr: 'Concert le 12 décembre 2026 · Auditorium de Chelles · concert à 17h (balance à 15h) · Morceaux joués : Boogie Nights / All Night et Midnight Train to Georgia',
+      es: 'Concierto el 12 de diciembre de 2026 · Auditorio de Chelles · concierto a las 17h (prueba de sonido a las 15h) · Canciones: Boogie Nights / All Night y Midnight Train to Georgia'
     }
   };
 
