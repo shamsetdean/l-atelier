@@ -2981,5 +2981,38 @@ function plPlay(btn){
 
 <script src="custom-audio.js"></script>
 <script src="annonce.js" defer></script>
+<script>
+/* Vidéos Dropbox : reprise automatique après une coupure réseau, au même endroit */
+(function(){
+  function arm(v){
+    if(v.dataset.resumeArmed) return; v.dataset.resumeArmed='1';
+    var tries=0, lastT=0, wasPlaying=false;
+    v.addEventListener('timeupdate',function(){ if(v.currentTime>0){ lastT=v.currentTime; } });
+    v.addEventListener('playing',function(){ wasPlaying=true; tries=0; });
+    v.addEventListener('pause',function(){ if(!v.error && !v.seeking) wasPlaying=false; });
+    function resume(){
+      if(tries>=5) return; tries++;
+      var t=lastT, play=wasPlaying;
+      setTimeout(function(){
+        v.load();
+        v.addEventListener('loadedmetadata',function once(){
+          v.removeEventListener('loadedmetadata',once);
+          try{ v.currentTime=t; }catch(e){}
+          if(play){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+        });
+      }, 1500*tries);
+    }
+    v.addEventListener('error',function(){ if(v.error && v.error.code===2) resume(); });
+    var last=v.querySelector('source:last-of-type');
+    if(last) last.addEventListener('error',function(){ if(lastT>0) resume(); });
+    v.addEventListener('stalled',function(){
+      var at=v.currentTime;
+      setTimeout(function(){ if(!v.paused && v.currentTime===at && v.readyState<3) resume(); },8000);
+    });
+  }
+  function init(){ document.querySelectorAll('video.video-native').forEach(arm); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
 </body>
 </html>
