@@ -1,0 +1,31 @@
+name: Classement des sessions
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*.html"
+      - "scripts/compter-sessions.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  compter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recalculer sessions.json
+        run: python3 scripts/compter-sessions.py
+      - name: Publier si changement
+        run: |
+          if git diff --quiet sessions.json; then
+            echo "Classement inchangé"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git add sessions.json
+            git commit -m "Classement des sessions mis à jour"
+            git push
+          fi

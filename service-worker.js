@@ -3,7 +3,7 @@
    et une tolérance aux coupures réseau ponctuelles. Pas de vraie synchro
    hors-ligne (les données Supabase restent en ligne uniquement). */
 
-const CACHE_NAME = 'phenix-shell-v2';
+const CACHE_NAME = 'phenix-shell-v3';
 
 const SHELL_FILES = [
   './index.html',
@@ -48,10 +48,11 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (event.request.method !== 'GET') return;
 
-  // Fichiers statiques (scripts, styles, images, polices) : réponse immédiate depuis le cache,
-  // mise à jour en arrière-plan (stale-while-revalidate). Pages HTML et JSON : réseau d'abord.
+  // Images et polices : réponse immédiate depuis le cache, mise à jour en arrière-plan.
+  // Tout le reste (pages, scripts, styles, JSON) : réseau d'abord, pour que chaque
+  // publication soit visible dès l'ouverture suivante ; le cache ne sert qu'hors connexion.
   const dest = event.request.destination;
-  if (['script', 'style', 'image', 'font'].includes(dest)) {
+  if (['image', 'font'].includes(dest)) {
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
         cache.match(event.request).then((cached) => {
@@ -67,8 +68,9 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: 'no-cache' })
       .then((response) => {
+        if (!response || !response.ok) return response;
         const copy = response.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
         return response;
