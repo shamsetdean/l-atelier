@@ -700,7 +700,56 @@ button.cal-cell:focus-visible{outline:2px solid var(--accent);outline-offset:-2p
   #planning .event-icon [data-lucide],#agenda .event-icon [data-lucide]{width:16px;height:16px;}
   .event-seen-row{padding-left:0;}
 }
+
+/* ═══ MODE SCÈNE (thème sombre) ═══ */
+html[data-theme="scene"]{color-scheme:dark;
+  --bg:#0B0916;--ink:#F1EEFF;--ink-2:#D3CEEA;--muted:#9993B8;--muted-2:#6F6990;
+  --accent:#8B7BFF;--accent-2:#A99CFF;--accent-deep:#C4BBFF;--accent-soft:rgba(139,123,255,.18);
+  --paper-3:rgba(255,255,255,.06);--line:rgba(255,255,255,.09);
+  --glass:rgba(24,20,44,.62);--glass-2:rgba(24,20,44,.5);--glass-strong:rgba(30,25,56,.86);
+  --glass-border:rgba(255,255,255,.09);--glass-line:rgba(255,255,255,.1);
+  --glass-shadow:0 10px 40px rgba(0,0,0,.45);--glass-shadow-lg:0 24px 70px rgba(0,0,0,.55);
+  --glass-inset:inset 0 1px 0 rgba(255,255,255,.06);}
+html[data-theme="scene"] .aurora{opacity:.55;}
+html[data-theme="scene"] .aurora .b1{background:#3B2BB8;}
+html[data-theme="scene"] .aurora .b2{background:#1E5BD8;}
+html[data-theme="scene"] .aurora .b3{background:#7A2CB8;}
+html[data-theme="scene"] .aurora::after{background:radial-gradient(120% 80% at 50% 0%,transparent 30%,rgba(11,9,22,.85) 100%);}
+html[data-theme="scene"] .ab-btn,html[data-theme="scene"] .ag-modal-close,html[data-theme="scene"] .bio-btn,html[data-theme="scene"] .bio-btn:active,html[data-theme="scene"] .cal-nav button,html[data-theme="scene"] .cc-btn-secondary,html[data-theme="scene"] .dl-item,html[data-theme="scene"] .event-cta,html[data-theme="scene"] .event-export-btn,html[data-theme="scene"] .event-seen-avatar,html[data-theme="scene"] .header-nav,html[data-theme="scene"] .icon-btn,html[data-theme="scene"] .lang-btn,html[data-theme="scene"] .morceau-musical span,html[data-theme="scene"] .morceau-play,html[data-theme="scene"] .pl-chip,html[data-theme="scene"] .pl-player,html[data-theme="scene"] .pl-song,html[data-theme="scene"] .pl-toggle,html[data-theme="scene"] .profile-modal-btn,html[data-theme="scene"] .setlist-chip,html[data-theme="scene"] .sheet-foot button,html[data-theme="scene"] .sheet-link,html[data-theme="scene"] .tag-pill,html[data-theme="scene"] .video-dl,html[data-theme="scene"] .who-card,html[data-theme="scene"] /* Archives accordion */
+.archive-acc,html[data-theme="scene"] /* ── BOTTOM NAV GLOBAL (desktop + mobile) ── */
+.bottom-nav{background:rgba(255,255,255,.06);}
+html[data-theme="scene"] .morceau-play{background:rgba(11,9,22,.7);color:#fff;}
+html[data-theme="scene"] .morceau-thumb::after{background:linear-gradient(180deg,transparent 45%,rgba(11,9,22,.45));}
+html[data-theme="scene"] .morceau-num{color:rgba(255,255,255,.7);}
+html[data-theme="scene"] .event-icon{background:rgba(139,123,255,.16);color:var(--accent-deep);}
+html[data-theme="scene"] .event-row.repetition .event-icon{background:rgba(34,184,155,.16);color:#5FE0C4;}
+html[data-theme="scene"] .event-badge.repetition{background:rgba(34,184,155,.16);color:#5FE0C4;}
+html[data-theme="scene"] .event-badge.concert{background:rgba(139,123,255,.18);color:var(--accent-deep);}
+html[data-theme="scene"] .video-tag.live{background:rgba(255,90,90,.16);}
+html[data-theme="scene"] .bottom-nav{background:rgba(20,16,38,.82);}
+html[data-theme="scene"] #agenda .ag-modal-head{background:rgba(20,16,38,.97);}
+html[data-theme="scene"] img.header-logo-img,html[data-theme="scene"] .header-logo img{filter:drop-shadow(0 0 8px rgba(255,140,60,.25));}
+html[data-theme="scene"] .bottom-nav button.active{background:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.4);}
+html[data-theme="scene"] .ag-modal-card{background:rgba(20,16,38,.97);}
+html[data-theme="scene"] .ca-player{background:rgba(255,255,255,.08)!important;color:var(--ink)!important;}
+html[data-theme="scene"] .ca-btn,html[data-theme="scene"] .ca-time,html[data-theme="scene"] .ca-player svg{color:var(--ink)!important;fill:currentColor;}
+html[data-theme="scene"] .ca-seek::-webkit-slider-runnable-track{background:linear-gradient(to right,#C4BBFF var(--p,0%),rgba(255,255,255,.18) var(--p,0%))!important;}
+
+.theme-btn [data-lucide]{width:18px;height:18px;}
 </style>
+<script>
+(function(){try{var t=localStorage.getItem('atelier-theme');if(t==='scene'){document.documentElement.setAttribute('data-theme','scene');}}catch(e){}})();
+var THEME_MOON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+var THEME_SUN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+function toggleTheme(){
+  var on=document.documentElement.getAttribute('data-theme')!=='scene';
+  if(on) document.documentElement.setAttribute('data-theme','scene'); else document.documentElement.removeAttribute('data-theme');
+  try{localStorage.setItem('atelier-theme',on?'scene':'clair');}catch(e){}
+  var m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content',on?'#0B0916':'#ECEAF6');
+  document.querySelectorAll('.theme-btn').forEach(function(b){ b.innerHTML=on?THEME_SUN:THEME_MOON; });
+}
+document.addEventListener('DOMContentLoaded',function(){ if(document.documentElement.getAttribute('data-theme')==='scene'){ var m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content','#0B0916'); document.querySelectorAll('.theme-btn').forEach(function(b){ b.innerHTML=THEME_SUN; }); } });
+</script>
 </head>
 <body>
 
@@ -804,6 +853,7 @@ button.cal-cell:focus-visible{outline:2px solid var(--accent);outline-offset:-2p
     </div>
     <div class="header-actions">
       <button class="lang-btn desktop-only" id="lang-toggle" onclick="toggleLang()" title="Cambiar idioma / Changer de langue">ES</button>
+      <button class="icon-btn theme-btn" onclick="toggleTheme()" title="Mode Scène" aria-label="Mode Scène"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
       <button class="icon-btn desktop-only" onclick="logout()" title="Déconnexion"><span data-lucide="log-out"></span></button>
       <button class="icon-btn mobile-only" onclick="openSheet()" aria-label="Menu"><span data-lucide="menu"></span></button>
     </div>
