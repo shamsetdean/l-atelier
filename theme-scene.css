@@ -1,0 +1,40 @@
+/* ═══ MODE SCÈNE · pages secondaires (fiches morceaux, membres, playlist, setlists, métronome...) ═══
+   Activé par theme.js quand le mode Scène est choisi sur la page d'accueil.
+   La couleur d'accent propre à chaque page est conservée. */
+html[data-theme="scene"]{color-scheme:dark;
+  --bg:#0B0916;--ink:#F1EEFF;--ink-2:#D3CEEA;--muted:#9993B8;--muted-2:#6F6990;
+  --accent-deep:color-mix(in srgb,var(--accent) 45%,#ffffff);
+  --surface:#1A1630;
+  --glass:rgba(24,20,44,.62);--glass-2:rgba(24,20,44,.5);--glass-strong:rgba(30,25,56,.86);
+  --glass-border:rgba(255,255,255,.09);--glass-line:rgba(255,255,255,.1);
+  --glass-shadow:0 10px 40px rgba(0,0,0,.45);--glass-shadow-lg:0 24px 70px rgba(0,0,0,.55);
+  --glass-inset:inset 0 1px 0 rgba(255,255,255,.06);
+  --paper-3:rgba(255,255,255,.06);--line:rgba(255,255,255,.09);}
+html[data-theme="scene"] body{background:var(--bg);color:var(--ink);}
+html[data-theme="scene"] .aurora{background:var(--bg);}
+html[data-theme="scene"] .aurora span{opacity:.28;}
+html[data-theme="scene"] .aurora::after{background:radial-gradient(120% 80% at 50% 0%,transparent 30%,rgba(11,9,22,.85) 100%);}
+
+/* Surfaces claires écrites en dur dans les pages */
+html[data-theme="scene"] :is(.audio-speed,.tabs,.ab-btn,.rp-player,.rp-cat,.rp-track,.propose-input,.top5-progress,.top5-vote-btn,.rest-vote-btn,.voter-chip,.track-progress,.vote-btn,.track-delete,.member-option,.btn-reset,.member-avatar,.member-lead,.metro-adj-btn,.metro-btn.secondary,.info,.link-pill,.dl-link,.audio-dl,.pdf-btn,.btn-back,.btn-lang,.btn-ghost,.song-bpm-card){background:rgba(255,255,255,.06);color:var(--ink-2);}
+html[data-theme="scene"] :is(.btn-back,.btn-lang,.btn-ghost,.audio-speed,.dl-link,.audio-dl,.link-pill,.pdf-btn,.ab-btn,.rp-track,.metro-adj-btn,.metro-btn.secondary,.song-bpm-card,.member-option):hover{background:rgba(255,255,255,.14);color:#fff;}
+html[data-theme="scene"] .tab.active{background:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.4);}
+html[data-theme="scene"] .audio-speed.active{background:var(--accent);color:#fff;}
+html[data-theme="scene"] :is(.pinned-rank,.pinned-badge){background:rgba(11,9,22,.85);}
+html[data-theme="scene"] .confirm-modal{background:#1A1630;}
+html[data-theme="scene"] .propose-input:focus{background:rgba(255,255,255,.1);}
+html[data-theme="scene"] .track-thumb:hover .track-thumb-play{background:rgba(11,9,22,.8);}
+
+/* Lecteur audio personnalisé */
+html[data-theme="scene"] .ca-player{background:rgba(255,255,255,.08)!important;color:var(--ink)!important;}
+html[data-theme="scene"] :is(.ca-btn,.ca-time){color:var(--ink)!important;}
+html[data-theme="scene"] .ca-btn:hover{background:rgba(255,255,255,.1)!important;}
+html[data-theme="scene"] .ca-seek::-webkit-slider-runnable-track{background:linear-gradient(to right,#C4BBFF var(--p,0%),rgba(255,255,255,.18) var(--p,0%))!important;}
+
+/* Impression : toujours en clair */
+@media print{html[data-theme="scene"]{color-scheme:light;}}
+
+/* Pastilles tempo, tonalité, lead (fiches morceaux) et rôle (membres) */
+html[data-theme="scene"] .hero-musical span{background:rgba(255,255,255,.08);color:var(--ink);}
+html[data-theme="scene"] .hero-musical span span{background:none;border:0;padding:0;}
+html[data-theme="scene"] .member-role{background:rgba(255,255,255,.08);color:var(--ink);}
